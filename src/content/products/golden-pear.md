@@ -1,6 +1,5 @@
 ---
     name: Golden Pear
-    url: golden-pear
     description: Description of jewelry no 1
     thumbnail: /src/static/img/golden-pear-thumbnail.jpg
     images:

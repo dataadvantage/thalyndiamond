@@ -1,5 +1,5 @@
 [build]
-	publish = "_site"
+	publish = "dist"
 	command = "npm run build"
 
 [[plugins]]
@@ -22,3 +22,8 @@
 
 	[plugins.inputs]
 		output_path = "reports/lighthouse/index.html"
+
+[[redirects]]
+	from = "/tags/*"
+	to = "/products/"
+	status = 301

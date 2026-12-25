@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import Image from "../../components/Image.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { getProducts } from "../../data/products";
+import largeFrontView1 from "../../static/img/large-front-view-1.jpg";
+import thalynRed from "../../static/img/thalyn-red.png";
+
+const products = await getProducts();
+---
+
+<Base
+	title="สินค้าเครื่องประดับ | Thalyn Diamond"
+	description="สินค้าเครื่องประดับที่สวยงามและมีคุณภาพ เพชรแท้จากแล็บ เจ้าแรกของเชียงใหม่"
+>
+<div class="bg-parchment">
+    <div class="h-[400px] md:h-[600px] [&_picture]:min-h-full [&_img]:h-full [&_img]:md:w-full [&_img]:object-cover">
+        <Image src={largeFrontView1} alt="Thalyn Diamond storefront" widths={[2000]} lazy={false} />
+    </div>
+    <div class="default-container py-24 px-6 lg:px-0">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <Image src={thalynRed} alt="Thalyn Diamond brand logo" widths={[400]} />
+            {products.map((product) => <ProductCard product={product} />)}
+        </div>
+    </div>
+</div>
+</Base>

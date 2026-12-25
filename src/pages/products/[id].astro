@@ -1,0 +1,60 @@
+---
+import { getImage } from "astro:assets";
+import { render } from "astro:content";
+import Image from "../../components/Image.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { getProducts } from "../../data/products";
+import Base from "../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+	const products = await getProducts();
+	return products.map((product) => ({
+		params: { id: product.id },
+		props: { product },
+	}));
+}
+
+const { product } = Astro.props;
+const { name, description, thumbnail, images } = product.data;
+const { Content } = await render(product);
+
+const ogImage = await getImage({
+	src: thumbnail,
+	width: Math.min(900, thumbnail.width),
+	format: "webp",
+});
+
+const otherProducts = (await getProducts())
+	.filter(({ id }) => id !== product.id)
+	.map((value) => ({ value, sort: Math.random() }))
+	.sort((a, b) => a.sort - b.sort)
+	.map(({ value }) => value)
+	.slice(0, 3);
+---
+
+<Base title={`${name} - Thalyn Diamond`} description={description} ogImage={ogImage.src}>
+	<div class="default-container py-12 px-6">
+		<p class="mb-2 text-sm">
+			<a href="/" class="inline-block text-neutral-600 hover:underline">HOME</a>
+			/
+			<a href="/products/" class="text-neutral-600 hover:underline">PRODUCTS</a>
+		</p>
+		<h1 class="mb-6 font-medium text-primary tracking-wider">{name}</h1>
+		<div class="max-w-full overflow-x-hidden [&_iframe]:max-w-full text-neutral-800 prose">
+			<Content />
+		</div>
+	</div>
+	<div class="max-w-7xl px-6 grid grid-cols-1 md:grid-cols-2 gap-6 auto-cols-auto mx-auto">
+		{images.map((image) => (
+			<div class:list={[{ "row-span-2": image.height > image.width }, "relative flex items-stretch [&_img]:h-full [&_img]:object-cover"]}>
+				<Image src={image} alt="product image" widths={[600, 2000]} sizes="(max-width: 600px) 600px, 2000px" />
+			</div>
+		))}
+	</div>
+	<div class="default-container py-12 px-6">
+		<h1 class="mb-12 font-medium text-primary">Other Products</h1>
+		<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+			{otherProducts.map((other) => <ProductCard product={other} />)}
+		</div>
+	</div>
+</Base>

@@ -1,6 +1,5 @@
 ---
     name: Halo Ring
-    url: halo-ring
     description: Description of jewelry no 1
     thumbnail: /src/static/img/halo-female-cropped.jpg
     images:

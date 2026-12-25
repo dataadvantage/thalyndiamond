@@ -1,6 +1,5 @@
 ---
     name: 3 Carat Crown
-    url: 3-carat-crown
     description: Description of jewelry no 1
     thumbnail: /src/static/img/3-carat-crown-thumbnail.jpg
     images:
