@@ -1,6 +1,5 @@
 ---
     name: Golden Pear
-    description: Description of jewelry no 1
     thumbnail: /src/static/img/golden-pear-thumbnail.jpg
     images:
         ## Take from 0107 to 0135

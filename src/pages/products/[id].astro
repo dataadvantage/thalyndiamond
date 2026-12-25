@@ -32,7 +32,7 @@ const otherProducts = (await getProducts())
 	.slice(0, 3);
 ---
 
-<Base title={`${name} - Thalyn Diamond`} description={description} ogImage={ogImage.src}>
+<Base title={`${name} - Thalyn Diamond`} description={description ?? `${name} เครื่องประดับเพชรแท้ Lab Grown จาก Thalyn Diamond ร้านเพชรในเชียงใหม่`} ogImage={ogImage.src}>
 	<div class="default-container py-12 px-6">
 		<p class="mb-2 text-sm">
 			<a href="/" class="inline-block text-neutral-600 hover:underline">HOME</a>
@@ -45,14 +45,14 @@ const otherProducts = (await getProducts())
 		</div>
 	</div>
 	<div class="max-w-7xl px-6 grid grid-cols-1 md:grid-cols-2 gap-6 auto-cols-auto mx-auto">
-		{images.map((image) => (
+		{images.map((image, index) => (
 			<div class:list={[{ "row-span-2": image.height > image.width }, "relative flex items-stretch [&_img]:h-full [&_img]:object-cover"]}>
-				<Image src={image} alt="product image" widths={[600, 2000]} sizes="(max-width: 600px) 600px, 2000px" />
+				<Image src={image} alt={`${name} - Thalyn Diamond (${index + 1})`} widths={[600, 2000]} sizes="(max-width: 600px) 600px, 2000px" />
 			</div>
 		))}
 	</div>
 	<div class="default-container py-12 px-6">
-		<h1 class="mb-12 font-medium text-primary">Other Products</h1>
+		<h2 class="mb-12 text-4xl font-medium text-primary">Other Products</h2>
 		<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
 			{otherProducts.map((other) => <ProductCard product={other} />)}
 		</div>

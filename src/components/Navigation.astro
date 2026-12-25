@@ -1,6 +1,6 @@
 ---
 import Image from "./Image.astro";
-import { navigation } from "../data/site";
+import { contacts, navigation } from "../data/site";
 import logo from "../static/img/logo.png";
 ---
 
@@ -10,13 +10,20 @@ import logo from "../static/img/logo.png";
       <a href="/" class="-ml-4 max-w-[220px]">
         <Image src={logo} alt="Thalyn Diamond Brand Logo" widths={[400]} sizes="(max-width: 640px) 150px, 220px" lazy={false} />
       </a>
-      <div class="hidden sm:ml-6 sm:flex">
+      <div class="hidden sm:ml-auto sm:flex">
         {navigation.map((item) => (
           <div class="relative flex px-4 py-10 group text-sm">
             <a href={item.url} class:list={["after:duration-500 after:inset-0 overflow-x-hidden relative after:-translate-x-[105%] hover:after:translate-x-0 after:transition after:content-[''] after:absolute after:border-b-2 after:border-white inline-flex items-center px-1 font-medium hover:text-white transition", Astro.url.pathname === item.url ? "text-white after:translate-x-0" : "text-neutral-300"]}>{item.label.toUpperCase()}</a>
           </div>
         ))}
       </div>
+      <a
+        target="_blank"
+        href={contacts.line}
+        class="ml-auto mr-4 sm:ml-4 sm:mr-0 shrink-0 inline-flex items-center gap-2 bg-white px-3 py-2 text-sm font-semibold text-primary hover:bg-parchment transition">
+        <i class="fab fa-line text-xl leading-none" aria-hidden="true"></i>
+        <span>แชท LINE</span>
+      </a>
       <div
         class="-mr-2 flex items-center sm:hidden">
         <!-- Mobile menu button -->

@@ -8,7 +8,7 @@ const products = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			name: z.string(),
-			description: z.string(),
+			description: z.string().optional(),
 			thumbnail: image(),
 			images: z.array(image()).default([]),
 		}),

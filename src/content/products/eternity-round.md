@@ -1,6 +1,5 @@
 ---
     name: Eternity Round
-    description: Description of jewelry no 1
     thumbnail: /src/static/img/eternity-round-thumbnail.jpg
     images:
         - /src/static/img/eternity-round-1.jpg

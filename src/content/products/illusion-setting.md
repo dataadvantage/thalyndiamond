@@ -1,6 +1,5 @@
 ---
     name: Illusion Setting
-    description: Description of jewelry no 1
     thumbnail: /src/static/img/illusion-setting-thumbnail.jpg
     images:
         - /src/static/img/illusion-setting-1.jpg

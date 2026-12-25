@@ -1,6 +1,5 @@
 ---
     name: Male Single Gem
-    description: Description of jewelry no 1
     thumbnail: /src/static/img/male-single-gem-thumbnail.jpg
     images:
         - /src/static/img/male-single-gem-1.jpg

@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Image from "../components/Image.astro";
 import ProductCard from "../components/ProductCard.astro";
 import { getProducts } from "../data/products";
+import { contacts } from "../data/site";
 import bannerLogo from "../static/img/banner-logo.png";
 import largeBanner from "../static/img/large-banner.png";
 import storeBlackAndWhite from "../static/img/store-black-and-white.png";
@@ -20,26 +21,51 @@ import gia02 from "../static/img/gia-02.png";
 import jeweries from "../static/img/jeweries.jpg";
 
 const products = await getProducts();
+
+// Facts come from the site's own footer, contact page and map embed.
+const store = {
+	"@context": "https://schema.org",
+	"@type": "JewelryStore",
+	name: "Thalyn Diamond",
+	url: Astro.site!.href,
+	image: new URL("/img/jewelries.jpg", Astro.site).href,
+	telephone: contacts.phone,
+	email: contacts.email,
+	address: {
+		"@type": "PostalAddress",
+		streetAddress: "Wasabi Park 2nd floor, Mahidol Road",
+		addressLocality: "Chiang Mai",
+		addressCountry: "TH",
+	},
+	geo: { "@type": "GeoCoordinates", latitude: 18.7597733, longitude: 99.0176284 },
+	hasMap: contacts.map,
+	sameAs: [contacts.instagram, contacts.tiktok],
+};
 ---
 
 <Base>
+<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(store)} />
 <div class="min-h-[500px] flex items-center relative">
   <div class="grid md:grid-cols-2 max-w-4xl mx-auto">
-    <Image src={bannerLogo} alt="Banner image" />
+    <Image src={bannerLogo} alt="Thalyn Diamond logo" lazy={false} />
   </div>
   <div class="absolute inset-0 -z-10 [&_picture]:min-h-full [&_img]:h-full [&_img]:md:w-full [&_img]:object-cover
       [&_picture]:md:-bottom-[100px]">
     <Image src={largeBanner} alt="Thalyn background image" widths={[1440]} lazy={false} />
   </div>
 </div>
+<div class="bg-primary px-6 py-10 text-center text-white font-prompt">
+  <h1 class="text-2xl md:text-4xl font-normal leading-relaxed md:leading-relaxed">ร้านเพชร Lab Grown เชียงใหม่</h1>
+  <p class="mt-2 font-extralight">รับออกแบบแหวนแต่งงานและเครื่องประดับทุกชนิดที่สะท้อนความเป็นคุณ</p>
+</div>
 <div class="bg-primary">
   <div class="default-container">
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-      <div class="[&_img]:object-cover [&_img]:h-full">
+      <div class="[&_img]:object-cover [&_img]:h-full [&_img]:w-full">
         <Image src={storeBlackAndWhite} alt="Storefront" widths={[600]} />
       </div>
       <div class="p-10 py-10">
-        <Image src={labGrownDiamond} alt="Lab grown diamon" />
+        <Image src={labGrownDiamond} alt="Lab-Grown Diamond" />
         <p class="text-white font-prompt font-extralight mb-4 mt-4">
           <span class="font-normal">Lab-Grown Diamond</span>
           คือ
@@ -105,7 +131,7 @@ const products = await getProducts();
     <div class="grid md:grid-cols-2 lg:grid-cols-3 mb-12 gap-6">
       <div class="relative z-50">
         <div class="bg-gray-100 shadow p-6">
-          <div class="flex items-center [&_m]:rounded-full mb-6">
+          <div class="flex items-center [&_img]:rounded-full mb-6">
             <Image src={vathinee} alt="Customer image" widths={[40]} />
             <div class="ml-4">
               <p class="font-bold">Vathinee B.</p>
@@ -125,7 +151,7 @@ const products = await getProducts();
       </div>
       <div class="relative z-50">
         <div class="shadow bg-gray-100 p-6">
-          <div class="flex items-center [&_m]:rounded-full mb-6">
+          <div class="flex items-center [&_img]:rounded-full mb-6">
             <Image src={nattaporn} alt="Customer image" widths={[40]} />
             <div class="ml-4">
               <p class="font-bold">Nattaporn S.</p>
@@ -148,7 +174,7 @@ const products = await getProducts();
       </div>
       <div class="relative z-50">
         <div class="shadow bg-gray-100 p-6 ">
-          <div class="flex items-center [&_m]:rounded-full mb-6">
+          <div class="flex items-center [&_img]:rounded-full mb-6">
             <Image src={josh} alt="Customer image" widths={[40]} />
             <div class="ml-4">
               <p class="font-bold">Josh B.</p>
@@ -221,7 +247,7 @@ const products = await getProducts();
           <a href="/contact-us/" class="bg-primary text-white py-4 px-6">ติดต่อเรา</a>
         </div>
         <div class="mt-12">
-          <a target="_blank" href="https://line.me/R/ti/p/@202rlnge?oat_content=url&ts=05091816" class="px-2" aria-label="LINE">
+          <a target="_blank" href={contacts.line} class="px-2" aria-label="LINE">
             <i class="fab fa-line fa-2x text-white"></i>
           </a>
         </div>

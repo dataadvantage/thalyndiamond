@@ -18,6 +18,7 @@ const products = await getProducts();
         <Image src={largeFrontView1} alt="Thalyn Diamond storefront" widths={[2000]} lazy={false} />
     </div>
     <div class="default-container py-24 px-6 lg:px-0">
+        <h1 class="mb-12 font-prompt font-medium text-primary">สินค้าเครื่องประดับ</h1>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             <Image src={thalynRed} alt="Thalyn Diamond brand logo" widths={[400]} />
             {products.map((product) => <ProductCard product={product} />)}

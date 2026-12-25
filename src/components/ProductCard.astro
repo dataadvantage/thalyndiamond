@@ -13,6 +13,7 @@ const { product } = Astro.props;
 	<div class="overflow-hidden">
 		<Image src={product.data.thumbnail} alt={product.data.name} widths={[600]} />
 	</div>
-	<h4 class="group-hover:underline mt-4 font-fahkwang md:text-xl font-light text-primary mb-2 md:mb-4">{product.data.name}</h4>
-	<a href={`/products/${product.id}/`} class="font-fahkwang text-gray-600 group-hover:underline stretched-link"></a>
+	<h4 class="group-hover:underline mt-4 font-fahkwang md:text-xl font-light text-primary mb-2 md:mb-4">
+		<a href={`/products/${product.id}/`} class="stretched-link">{product.data.name}</a>
+	</h4>
 </div>

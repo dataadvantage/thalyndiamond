@@ -8,7 +8,6 @@ export const GET: APIRoute = async ({ site }) => {
 		"/products/",
 		...products.map((product) => `/products/${product.id}/`),
 		"/contact-us/",
-		"/contact-us-complete/",
 	];
 	const lastmod = new Date().toISOString().slice(0, 10);
 	const urls = paths

@@ -1,6 +1,5 @@
 ---
     name: Lovers' Fortitude
-    description: Description of jewelry no 1
     thumbnail: /src/static/img/lovers-fortitude-thumbnail.jpg
     images:
         - /src/static/img/lovers-fortitude-1.jpg
