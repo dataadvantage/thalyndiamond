@@ -29,7 +29,7 @@ import { contacts } from "../data/site";
             <rect width="100%" height="100%" stroke-width="0" fill="url(#83fd4e5a-9d52-42fc-97b6-718e5d7ee527)"/>
           </svg>
         </div>
-        <h2 class="text-3xl font-bold tracking-tight text-gray-900">ติดต่อเรา</h2>
+        <h1 class="text-3xl font-bold tracking-tight text-gray-900">ติดต่อเรา</h1>
         <p class="mt-6 text-lg leading-8 text-gray-600">
           หากคุณมีคำถามหรือข้อสงสัยใด ๆ เกี่ยวกับเพชรของเรา หรือต้องการข้อมูลเพิ่มเติม โปรดติดต่อเราผ่านช่องทางด้านล่างนี้
           หรือใช้ฟอร์มติดต่อเพื่อส่งข้อความถึงเราได้เลยค่ะ
@@ -56,7 +56,7 @@ import { contacts } from "../data/site";
               </svg>
             </dt>
             <dd>
-              <a class="hover:text-gray-900" href={`tel: ${contacts.phone}`}>{contacts.phone}</a>
+              <a class="hover:text-gray-900" href={`tel:${contacts.phone.replaceAll(" ", "")}`}>{contacts.phone}</a>
             </dd>
           </div>
           <div class="flex gap-x-4">
