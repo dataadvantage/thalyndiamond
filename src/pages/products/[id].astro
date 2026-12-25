@@ -4,6 +4,7 @@ import { render } from "astro:content";
 import Image from "../../components/Image.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import { getProducts } from "../../data/products";
+import { contacts } from "../../data/site";
 import Base from "../../layouts/Base.astro";
 
 export async function getStaticPaths() {
@@ -50,6 +51,11 @@ const otherProducts = (await getProducts())
 				<Image src={image} alt={`${name} - Thalyn Diamond (${index + 1})`} widths={[600, 2000]} sizes="(max-width: 600px) 600px, 2000px" />
 			</div>
 		))}
+	</div>
+	<div class="px-6 pt-12 text-center font-prompt">
+		<a target="_blank" href={contacts.line} class="inline-block bg-primary py-4 px-6 text-white transition hover:bg-red-800">
+			<i class="fab fa-line mr-2" aria-hidden="true"></i>ปรึกษาเราทาง LINE
+		</a>
 	</div>
 	<div class="default-container py-12 px-6">
 		<h2 class="mb-12 text-4xl font-medium text-primary">Other Products</h2>
